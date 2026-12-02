@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class subsets {
-    public List<List<Integer>> subsets(int[] nums) {
+    public List<List<Integer>> subsetsPrint(int[] nums) {
         List<List<Integer>> ans = new ArrayList<>();
         List<Integer> curr = new ArrayList<>();
         solve(0,ans,curr,nums);

@@ -1,35 +1,50 @@
 package backtracking;
-
 import java.util.ArrayList;
 
 public class rat_in_a_maze {
-    public ArrayList<String> ratInMaze(int[][] maze) {
-        int n = maze.length;
+    public ArrayList<String> findPath(int[][] mat) {
+        int n = mat.length;
         ArrayList<String> ans = new ArrayList<>();
-        if(maze[0][0] == 0 || maze[n-1][n-1] == 0){
+        boolean[][] vis = new boolean[n][n];
+        if (mat[0][0] == 0) {
             return ans;
         }
-        boolean[][] vis = new boolean[n][n];
-        solve(0,0,maze,n,"",ans,vis);
+        solve(0, 0, mat, n, ans, "", vis);
         return ans;
     }
-    private void solve(int r, int c, int[][] mat, int n, String path, ArrayList<String> ans, boolean[][] vis){
-        if (r == n - 1 && c == n - 1) {
-                    ans.add(path);
-                    return;
-                }
-                vis[r][c] = true;
-                int[] dr = {1,0,0,-1};
-                int[] dc = {0,-1,1,0};
-                char[] dir = {'D','L','R','U'};
-                for(int i=0; i<4; i++){
-                    int nr = r + dr[i];
-                    int nc = c + dc[i];
-                    if (nr >= 0 && nr < n && nc >= 0 && nc < n && 
-                                    mat[nr][nc] == 1 && !vis[nr][nc]) {
-                                    solve(nr, nc, mat, n, path + dir[i], ans, vis);
-            }
+
+    private void solve(int i, int j, int[][] mat, int n,ArrayList<String> ans, String move,boolean[][] vis) {
+        if (i == n - 1 && j == n - 1) {
+            ans.add(move);
+            return;
         }
-                vis[r][c] = false;
+
+        // DOWN
+        if (i + 1 < n && !vis[i + 1][j] && mat[i + 1][j] == 1) {
+            vis[i][j] = true;
+            solve(i + 1, j, mat, n, ans, move + "D", vis);
+            vis[i][j] = false;
+        }
+
+        // LEFT
+        if (j - 1 >= 0 && !vis[i][j - 1] && mat[i][j - 1] == 1) {
+            vis[i][j] = true;
+            solve(i, j - 1, mat, n, ans, move + "L", vis);
+            vis[i][j] = false;
+        }
+
+        // RIGHT
+        if (j + 1 < n && !vis[i][j + 1] && mat[i][j + 1] == 1) {
+            vis[i][j] = true;
+            solve(i, j + 1, mat, n, ans, move + "R", vis);
+            vis[i][j] = false;
+        }
+
+        // UP
+        if (i - 1 >= 0 && !vis[i - 1][j] && mat[i - 1][j] == 1) {
+            vis[i][j] = true;
+            solve(i - 1, j, mat, n, ans, move + "U", vis);
+            vis[i][j] = false;
+        }
     }
 }
